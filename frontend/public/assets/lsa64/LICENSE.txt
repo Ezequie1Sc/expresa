@@ -1,0 +1,8 @@
+Expresa V1.3 — Plantillas de coordenadas derivadas de LSA64.
+Ronchetti, Franco; Quiroga, Facundo; Estrebou, Cesar; Lanzarini, Laura; Rosete, Alejandro (2016).
+LSA64: A Dataset of Argentinian Sign Language. XXII CACIC.
+https://facundoq.github.io/datasets/lsa64/
+Licencia de los datos originales y de esta adaptación: CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Modificaciones: selección de cinco clases, extracción con MediaPipe, filtrado por detección, centrado y escala por palma, eliminación de ausencias y empaquetado float32. Parámetros de rechazo derivados de las distancias.
+Conservar atribución, enlace de licencia e indicación de cambios. Uso no comercial. Compartir adaptaciones bajo la misma licencia. Para uso comercial, obtener autorización de los titulares. Esta licencia se aplica al banco derivado, no se extiende por esta nota al código independiente.

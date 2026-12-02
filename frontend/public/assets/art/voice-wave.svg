@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" fill="none">
+  <title>Expresa Organic Voice Wave</title>
+  <g id="voice-wave-layers" stroke-linecap="round" stroke-linejoin="round">
+    <path id="wave-back" d="M 30 150 C 110 150, 130 95, 200 95 C 270 95, 290 215, 360 215 C 430 215, 455 60, 525 60 C 595 60, 620 225, 690 225 C 760 225, 790 150, 870 150" stroke="#93C5FD" stroke-width="5" opacity="0.65"/>
+    <path id="wave-mid" d="M 30 150 C 95 150, 135 190, 205 190 C 275 190, 305 70, 375 70 C 445 70, 470 235, 540 235 C 610 235, 645 90, 715 90 C 785 90, 810 150, 870 150" stroke="#2563EB" stroke-width="7"/>
+    <path id="wave-accent" d="M 30 150 C 120 150, 160 120, 235 120 C 310 120, 335 185, 415 185 C 495 185, 520 105, 600 105 C 680 105, 725 170, 800 170 C 835 170, 855 150, 870 150" stroke="#F9735B" stroke-width="4" stroke-dasharray="12 10" opacity="0.9"/>
+  </g>
+</svg>

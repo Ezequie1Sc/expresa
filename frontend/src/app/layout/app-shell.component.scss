@@ -1,0 +1,130 @@
+:host {
+  --surface: white;
+  --side: #f7f8fa;
+  --line: #dadddf;
+  --fg: #17191c;
+  --sub: #555b65;
+  --selected: #e4eaf7;
+  --link: #234da5;
+  display: block;
+  color: var(--fg);
+  background: var(--surface);
+  font-family: Geist, sans-serif;
+}
+:host-context(.dark) {
+  --surface: #0c0d10;
+  --side: #131417;
+  --line: #303238;
+  --fg: #f2f4f8;
+  --sub: #a9b0bc;
+  --selected: #202f4f;
+  --link: #b7ceff;
+}
+.desk {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+aside {
+  padding: 1.4rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+aside > a {
+  margin-left: 0.6em;
+}
+nav {
+  display: grid;
+  gap: 0.26em;
+  margin: 3rem 0 auto;
+}
+nav a,
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em 0.9em;
+  font-size: 0.86rem;
+  border-radius: 0.6rem;
+  color: var(--sub);
+  font-weight: 500;
+}
+.theme:hover,
+nav a:hover {
+  background: var(--surface);
+}
+nav a.current {
+  background: var(--selected);
+  color: var(--link);
+  font-weight: 650;
+}
+.theme {
+  min-height: 44px;
+}
+.work {
+  min-width: 0;
+}
+.work header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 4vw;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--sub);
+}
+header b {
+  margin: 0 0.65em;
+  color: var(--line);
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(1.25rem, 3.5vw, 4rem);
+}
+@media (max-width: 900px) {
+  .desk {
+    display: block;
+  }
+  aside {
+    position: relative;
+    height: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.6rem 4vw 0;
+  }
+  nav {
+    grid-column: 1/-1;
+    order: 3;
+    display: flex;
+    overflow-x: auto;
+    margin: 0.6rem 0 0;
+    gap: 0.1rem;
+  }
+  nav a {
+    white-space: nowrap;
+    border-radius: 0.4rem 0.4rem 0 0;
+    font-size: 0.78rem;
+    min-height: 44px;
+  }
+  nav svg {
+    width: 15px;
+  }
+  .theme {
+    font-size: 0.77rem;
+    padding: 0.5em;
+  }
+  .work header {
+    display: none;
+  }
+}

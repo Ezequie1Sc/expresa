@@ -1,0 +1,9 @@
+{
+  "group1-shard1of2.bin": "155711485e7d9b1ec6ceb1fdbc07ce3a8063c62032fe2ffbd1e6168a48cef68a",
+  "group1-shard2of2.bin": "adaf4f7d7564bf2da40080dd8f18034fd2c9546922d0bcfc17a1de7feac09b24",
+  "hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "metadata.json": "e4eeb3c8a023bb9cb3eef09bd5f651be66172f4ecd120fa9dcef885f74af7c6c",
+  "model.json": "42ab6360a1dc89564d08a60aefb0b552aeaa626b1ea015dfb2d49a02152f8876",
+  "normalization.json": "e96652673978e7fd998ce6dfe61880815382f820a6d83db60053d2e25925864d",
+  "validation.json": "78d453f7af7fa86cf7ff0ed1c85f3ea81edc53f2b36a806775e0c4f2ae37ba70"
+}

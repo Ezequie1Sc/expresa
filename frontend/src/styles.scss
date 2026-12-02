@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cobalt: #2563EB;
+  --color-sky: #93C5FD;
+  --color-ink: #09090B;
+  --color-paper: #F8FAFC;
+  --color-cream: #FEF3C7;
+  --color-deep-blue: #173A9B;
+}
+
+html {
+  scroll-behavior: auto;
+  font-family: var(--font-app, 'Geist', system-ui, sans-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* WCAG 2.2 AA Focus Visible */
+:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #93C5FD;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.tool-action{display:inline-flex;align-items:center;gap:.5em;padding:.65em 1em;border:1px solid var(--line,#b3b8c2);border-radius:.6rem;font:500 .85rem Geist;min-height:44px}.dark expresa-app-shell .text-zinc-500{color:#a9b0bc}

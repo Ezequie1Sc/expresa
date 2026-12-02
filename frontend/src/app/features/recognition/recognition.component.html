@@ -1,0 +1,346 @@
+<section aria-labelledby="recognition-heading" class="space-y-6">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+    <div>
+      <h1 id="recognition-heading" class="text-2xl font-semibold tracking-tight">
+        Reconocimiento de señas
+      </h1>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+        Encuadra tus manos y reúne las señas confirmadas en un mensaje.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <span
+          class="w-2 h-2 rounded-full"
+          [class.bg-emerald-500]="engine.modelStatus() === 'ready'"
+          [class.bg-amber-500]="engine.modelStatus() === 'loading'"
+          [class.bg-red-500]="engine.modelStatus() === 'error'"
+          [class.bg-zinc-400]="engine.modelStatus() === 'idle'"
+        ></span>
+        Modelo:
+        @switch (engine.modelStatus()) {
+          @case ('ready') { Listo ({{ engine.modelBackend() }}) }
+          @case ('loading') { Cargando... }
+          @case ('error') { Error }
+          @default { En espera }
+        }
+      </span>
+
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <svg [lucideIcon]="icons.shield" [size]="13" aria-hidden="true" class="text-cobalt" />
+        {{ engine.cameraActive() ? 'Cámara activa (local)' : 'Cámara inactiva' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Main 2-column Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left: Camera & Live Tracking -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 aspect-[4/3]">
+        <canvas style="transform:scaleX(-1)"
+          #cameraCanvas
+          width="640"
+          height="480"
+          class="w-full h-full object-contain block"
+          [attr.aria-label]="engine.privacyMode() ? 'Lienzo de modo privacidad con puntos de referencia de manos' : 'Vista de cámara reflejada con seguimiento de manos'"
+        ></canvas>
+
+        @if (!engine.cameraActive()) {
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-zinc-950/90 text-zinc-100">
+            <div class="w-12 h-12 rounded-xl bg-cobalt/20 text-skybrand flex items-center justify-center mb-3">
+              <svg [lucideIcon]="icons.camera" [size]="24" aria-hidden="true" />
+            </div>
+            <p class="font-medium text-base">{{ stateLabel() }}</p>
+            <p class="text-xs text-zinc-400 max-w-sm mt-1">{{ engine.statusDetail() }}</p>
+          </div>
+        }
+
+        <!-- Live Overlay Badges -->
+        @if (engine.cameraActive()) {
+          <div class="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/80 text-white text-xs font-medium border border-white/10">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              EN VIVO · {{ engine.detectedHandsCount() }} mano(s)
+            </span>
+            @if (engine.privacyMode()) {
+              <span class="px-2.5 py-1 rounded-md bg-cobalt text-white text-xs font-medium">
+                Modo privacidad activo
+              </span>
+            }
+          </div>
+
+          <div class="absolute bottom-3 left-3 right-3 bg-zinc-950/80 backdrop-blur-sm border border-white/10 rounded-xl p-3 text-white">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-medium">{{ engine.paused() ? 'En pausa' : stateLabel() }}</span>
+              <span class="text-zinc-300">{{engine.phase()}} · {{engine.handFramesInBuffer()}} fotogramas</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-1">{{ engine.statusDetail() }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Camera Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        @if (!engine.cameraActive()) {
+          <button
+            type="button"
+            (click)="onStartCamera()" [disabled]="engine.visualState() === 'model-loading'"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cobalt text-white text-sm font-medium hover:bg-deepblue transition-colors min-h-[44px]"
+          >
+            <svg [lucideIcon]="icons.camera" [size]="17" aria-hidden="true" />
+            Iniciar cámara
+          </button>
+        } @else {
+          <button
+            type="button"
+            (click)="onStopCamera()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors min-h-[44px]"
+          >
+            <svg [lucideIcon]="icons.cameraOff" [size]="17" aria-hidden="true" />
+            Detener cámara
+          </button>
+        }
+
+        <button
+          type="button"
+          (click)="engine.togglePrivacyMode()"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 min-h-[44px]"
+          [attr.aria-pressed]="engine.privacyMode()"
+        >
+          @if (engine.privacyMode()) {
+            <svg [lucideIcon]="icons.eye" [size]="17" aria-hidden="true" />
+            Mostrar cámara
+          } @else {
+            <svg [lucideIcon]="icons.eyeOff" [size]="17" aria-hidden="true" />
+            Modo privacidad
+          }
+        </button>
+
+        
+
+        @if (engine.cameraActive()) {
+          <button type="button" class="tool-action" (click)="engine.togglePause()" [attr.aria-pressed]="engine.paused()">{{engine.paused() ? 'Reanudar' : 'Pausar reconocimiento'}}</button>
+          <label class="tool-action"><input type="checkbox" [disabled]="engine.privacyMode()" [checked]="engine.showLandmarks() || engine.privacyMode()" (change)="engine.showLandmarks.set(!engine.showLandmarks())"> Mostrar puntos</label>
+        }
+        @if (engine.cameraDevices().length > 1) {
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+            <span class="sr-only">Seleccionar cámara</span>
+            <select
+              [value]="engine.activeCameraId()"
+              (change)="onCameraChange($event)"
+              aria-label="Selector de cámara"
+              class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-sm text-ink dark:text-zinc-100 min-h-[44px]"
+            >
+              @for (dev of engine.cameraDevices(); track dev.deviceId) {
+                <option [value]="dev.deviceId">{{ dev.label }}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      <!-- Privacy Notice -->
+      <p class="text-xs text-zinc-500 dark:text-zinc-400">
+        Las imágenes de tu cámara nunca salen de tu dispositivo ni se graban. En modo privacidad, el video se oculta visualmente mientras los landmarks siguen procesándose localmente.
+      </p>
+    </div>
+
+
+    <!-- Right: Inference Readout & Accumulated Text -->
+    <div class="lg:col-span-5 space-y-4">
+    <aside class="lg:col-span-12"><p>Comienza fuera del encuadre, realiza la seña completa y retira las manos un segundo antes de repetirla.</p>
+    <details><summary>Diagnóstico de cámara</summary>
+    <p>MediaPipe {{engine.detectorReady() ? 'listo':'inactivo'}} · {{engine.detectedHandsCount()}} manos {{engine.sides()}} · {{engine.phase()}} · {{engine.handFramesInBuffer()}} frames · {{engine.duration().toFixed(0)}} ms</p>
+    @if(engine.candidate();as c){<p>{{c.label}} · {{c.reason}} · DTW {{c.distance.toFixed(4)}} · {{c.latency.toFixed(1)}} ms</p>
+    @for(n of c.neighbors;track n.index){<p>{{n.label}} · participante {{n.subject}} · {{n.distance.toFixed(4)}}</p>}}
+    <p>{{engine.statusDetail()}}</p><button class="tool-action" (click)="engine.exportSequence()">Exportar último gesto en JSON</button></details></aside>
+      <!-- Candidate & Confirmed Cards -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
+          <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Clase candidata</p>
+          <p class="text-2xl font-bold mt-1 text-ink dark:text-white">
+            {{ engine.candidate()?.label ?? '—' }}
+          </p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+            @if (engine.candidate(); as cand) {
+              Distancia {{cand.distance.toFixed(3)}} · {{cand.votes}}/3 votos
+            } @else {
+              Sin manos o en espera
+            }
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-cobalt/30 bg-cobalt/5 dark:bg-cobalt/10 p-4">
+          <p class="text-xs font-medium text-cobalt dark:text-skybrand">Seña confirmada</p>
+          <p class="text-2xl font-bold mt-1 text-cobalt dark:text-skybrand">
+            {{ engine.lastConfirmed()?.label ?? '—' }}
+          </p>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+            Consenso temporal (≥3/5 votos)
+          </p>
+        </div>
+      </div>
+
+      <!-- Accumulated Text Box -->
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Texto acumulado</h2>
+          <span class="text-xs text-zinc-500">Vocabulario: Agua, Comida, Hambre, Gracias, Ayuda</span>
+        </div>
+
+        <div
+          class="min-h-[96px] rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3 text-base font-medium break-words"
+          aria-label="Texto acumulado de señas confirmadas"
+        >
+          @if (accumulatedText()) {
+            {{ accumulatedText() }}
+          } @else {
+            <span class="text-zinc-600 dark:text-zinc-400 font-normal text-sm">
+              Las señas confirmadas por consenso aparecerán aquí automáticamente.
+            </span>
+          }
+        </div>
+
+        <!-- Text Action Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            (click)="engine.appendSpace()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 min-h-[38px]"
+          >
+            <svg [lucideIcon]="icons.space" [size]="14" aria-hidden="true" />
+            Espacio
+          </button>
+
+          <button
+            type="button"
+            (click)="engine.removeLastToken()"
+            [disabled]="engine.accumulatedTokens().length === 0"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 min-h-[38px]"
+          >
+            <svg [lucideIcon]="icons.delete" [size]="14" aria-hidden="true" />
+            Eliminar último
+          </button>
+
+          <button
+            type="button"
+            (click)="engine.clearAccumulatedText()"
+            [disabled]="!accumulatedText()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 min-h-[38px]"
+          >
+            <svg [lucideIcon]="icons.trash" [size]="14" aria-hidden="true" />
+            Limpiar
+          </button>
+
+          <button
+            type="button"
+            (click)="onCopyText()"
+            [disabled]="!accumulatedText()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 min-h-[38px]"
+          >
+            <svg [lucideIcon]="copied() ? icons.check : icons.copy" [size]="14" aria-hidden="true" />
+            {{ copied() ? 'Copiado' : 'Copiar' }}
+          </button>
+
+          <button
+            type="button"
+            (click)="onSpeakText()"
+            [disabled]="!accumulatedText() || !tts.supported()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium hover:opacity-90 disabled:opacity-40 min-h-[38px]"
+          >
+            <svg [lucideIcon]="icons.volume" [size]="14" aria-hidden="true" />
+            Reproducir voz
+          </button>
+
+          <button
+            type="button"
+            (click)="review.set(accumulatedText()); suggestion.set(null)"
+            [disabled]="!accumulatedText() || accumulatedText().length>500 || assistant.loading()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cobalt text-white text-xs font-medium hover:bg-deepblue disabled:opacity-40 min-h-[38px]"
+          >
+            <svg [lucideIcon]="icons.sparkles" [size]="14" aria-hidden="true" />
+            {{ assistant.loading() ? 'Consultando...' : 'Mejorar redacción (Gemini)' }}
+          </button>
+        </div>
+
+        @if (accumulatedText().length>500){<p>Gemini admite hasta 500 caracteres.</p>}
+        @if (review(); as original) {
+          <div class="space-y-2 p-3 border rounded-xl" role="group" aria-label="Consentimiento para Gemini">
+            <p class="text-sm">¿Permites enviar este texto a Gemini para revisar su redacción?</p>
+            <blockquote class="font-medium">{{original}}</blockquote>
+            <button class="tool-action" (click)="onRequestRefinement()">Confirmar y enviar</button>
+            <button class="tool-action" (click)="review.set(null)">Cancelar</button>
+          </div>
+        }
+        @if (suggestion(); as sug) {
+          <div class="rounded-xl border border-cobalt/30 bg-cobalt/5 dark:bg-cobalt/10 p-3.5 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-cobalt dark:text-skybrand">
+                Asistencia lingüística opcional (Gemini)
+              </span>
+              <button
+                type="button"
+                (click)="onDiscardSuggestion()"
+                aria-label="Cerrar sugerencia"
+                class="p-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-800"
+              >
+                <svg [lucideIcon]="icons.close" [size]="14" aria-hidden="true" />
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <div class="p-2 rounded bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
+                <span class="block text-zinc-500 mb-0.5">Texto original:</span>
+                <span class="font-medium">{{ sug.originalText }}</span>
+              </div>
+              <div class="p-2 rounded bg-white dark:bg-zinc-900 border border-cobalt/40">
+                <span class="block text-cobalt dark:text-skybrand mb-0.5">Sugerencia:</span>
+                <span class="font-medium">{{ sug.suggestedText }}</span>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400">{{ sug.note }}</p>
+            <div class="flex items-center gap-2">
+              @if (sug.providerAvailable && sug.changed && sug.originalText === accumulatedText()) {
+                <button
+                  type="button"
+                  (click)="onAcceptSuggestion()"
+                  class="px-3 py-1.5 rounded-lg bg-cobalt text-white text-xs font-medium hover:bg-deepblue"
+                >
+                  Aceptar sugerencia
+                </button>
+              }
+              <button
+                type="button"
+                (click)="onDiscardSuggestion()"
+                class="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium"
+              >
+                Descartar
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Session History -->
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2.5">
+        <h2 class="text-sm font-semibold">Historial de la sesión</h2>
+        @if (engine.sessionHistory().length === 0) {
+          <p class="text-xs text-zinc-500">Todavía no hay señas confirmadas en esta sesión.</p>
+        } @else {
+          <ul class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+            @for (item of engine.sessionHistory(); track item.id) {
+              <li class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800">
+                <span class="font-semibold text-ink dark:text-white">{{ item.label }}</span>
+                <span class="text-zinc-500">
+                  DTW {{item.distance.toFixed(3)}} · {{ item.timestamp | date: 'HH:mm:ss' }}
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</section>

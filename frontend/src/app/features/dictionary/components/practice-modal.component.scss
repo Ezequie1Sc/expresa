@@ -1,0 +1,365 @@
+.practice-dialog {
+  width: min(960px, calc(100vw - 32px));
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line, #e4e4e7);
+  border-radius: 22px;
+  background: var(--side, #ffffff);
+  color: var(--ink, #18181b);
+  overflow: auto;
+  box-shadow: 0 24px 90px #0003;
+}
+
+.practice-dialog::backdrop {
+  background: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+:host-context(.dark) .practice-dialog {
+  background: #18181b;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+  border-bottom: 1px solid var(--line, #e4e4e7);
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2563eb;
+}
+
+.modal-header h2 {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  margin: 6px 0;
+}
+
+.modal-header p,
+.helper-text,
+.modal-footer p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub, #71717a);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.practice-panel {
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.panel-heading h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #2563eb15;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.media-container {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #09090b;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.media-container video,
+.media-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.media-container canvas {
+  transform: scaleX(-1);
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px;
+  color: #d4d4d8;
+}
+
+.camera-placeholder strong {
+  font-size: 14px;
+}
+
+.camera-placeholder span {
+  font-size: 11px;
+  max-width: 260px;
+  color: #a1a1aa;
+}
+
+.live-indicator {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #09090bcc;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.live-indicator span {
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.primary-button,
+.secondary-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 160ms, opacity 160ms;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #1d4ed8;
+}
+
+.secondary-button {
+  border: 1px solid var(--line, #d4d4d8);
+  background: transparent;
+  color: inherit;
+}
+
+.secondary-button:hover,
+.icon-button:hover {
+  background: #71717a15;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.practice-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 24px;
+  border: 1px solid var(--line, #e4e4e7);
+  border-radius: 14px;
+}
+
+.practice-stats > div {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.practice-stats > div + div {
+  border-left: 1px solid var(--line, #e4e4e7);
+}
+
+.practice-stats span {
+  font-size: 11px;
+  color: var(--sub, #71717a);
+}
+
+.practice-stats strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+
+.instructions {
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: #2563eb0d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--line, #e4e4e7);
+}
+
+.practice-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: min(360px, calc(100vw - 48px));
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px #0002;
+  overflow: hidden;
+  animation: toast-enter 220ms ease-out;
+  z-index: 100;
+}
+
+:host-context(.dark) .practice-toast {
+  background: #27272a;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+.practice-toast.success > svg {
+  color: #16a34a;
+}
+
+.practice-toast.retry > svg {
+  color: #d97706;
+}
+
+.toast-content {
+  flex: 1;
+}
+
+.toast-content strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.toast-content p {
+  font-size: 12px;
+  margin-top: 5px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left;
+  animation: toast-progress 4s linear forwards;
+}
+
+.success .toast-progress {
+  background: #16a34a;
+}
+
+.retry .toast-progress {
+  background: #d97706;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (max-width: 700px) {
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .practice-stats > div {
+    padding: 12px;
+  }
+
+  .practice-stats strong {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-toast,
+  .toast-progress {
+    animation: none;
+  }
+}

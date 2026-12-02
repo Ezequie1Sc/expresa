@@ -1,0 +1,24 @@
+{
+  "name": "Expresa LSA",
+  "language": "LSA",
+  "architecture": "BiLSTM",
+  "sequenceLength": 45,
+  "featuresPerFrame": 504,
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "Hola",
+    "L",
+    "LL",
+    "Tu",
+    "Z"
+  ],
+  "confidenceThreshold": 0.7,
+  "marginThreshold": 0.15,
+  "minimumHandFrames": 20,
+  "predictionInterval": 5,
+  "historySize": 5,
+  "minimumVotes": 3,
+  "epsilon": 1e-07
+}

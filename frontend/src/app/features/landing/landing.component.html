@@ -1,0 +1,479 @@
+<header class="mast">
+  <a routerLink="/" aria-label="Expresa, inicio">
+    <img
+      class="brand"
+      src="/assets/brand/wordmark.webp"
+      width="148"
+      height="32"
+      alt="Expresa"
+    />
+  </a>
+
+  <nav aria-label="Recorrido">
+    <a href="#gestos">El proyecto</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#privacidad">Privacidad</a>
+  </nav>
+
+  <a class="enter" routerLink="/app">
+    Abrir Expresa
+    <span class="arrow" aria-hidden="true"></span>
+  </a>
+</header>
+
+<main id="main-content" tabindex="-1" class="story">
+
+  <div class="opening">
+
+    <section class="hero" aria-labelledby="title">
+
+      <div class="paint" aria-hidden="true">
+        <i class="brush"></i>
+      </div>
+
+      <!-- Manos animadas del hero -->
+      <div class="hand-stage" aria-hidden="true">
+
+        <div class="traveler left" aria-hidden="true">
+          <div class="hand-float">
+            <img
+              width="1089"
+              height="511"
+              decoding="async"
+              src="/assets/art/hand-blue-sleeve.webp"
+              alt=""
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <div class="traveler right" aria-hidden="true">
+          <div class="hand-float">
+            <img
+              width="1152"
+              height="606"
+              decoding="async"
+              src="/assets/art/hand-right-reaching.webp"
+              alt=""
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        class="skip-intro"
+        type="button"
+        (click)="finishIntro()"
+      >
+        Omitir apertura
+      </button>
+
+      <svg
+        class="scribbles"
+        aria-hidden="true"
+        viewBox="0 0 1440 820"
+        preserveAspectRatio="none"
+      >
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M-40 258Q64 47 133 110C215 176 123 274 122 181S226 53 311 84"
+            stroke-dasharray="8 9"
+          />
+          <path
+            d="M1080 840Q997 749 1071 684Q1124 628 1149 664C1166 704 1067 767 1081 698S1259 641 1494 516"
+            stroke-dasharray="13 7"
+          />
+        </g>
+      </svg>
+
+      <div class="hero-center">
+
+        <div class="strap">
+          <i></i>
+          Comunicación sin barreras
+          <i></i>
+        </div>
+
+        <h1 id="title">
+          <span class="line">
+            <span>EXPRESARNOS</span>
+          </span>
+
+          <span class="line">
+            <span>NOS UNE</span>
+          </span>
+        </h1>
+
+        <svg
+          class="underline"
+          viewBox="0 0 350 28"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 19 Q175 -1 343 10 Q236 7 20 23Z M37 26 Q185 6 285 15 Q187 12 37 27Z"
+            fill="currentColor"
+          />
+        </svg>
+
+      </div>
+
+      <div class="herobase">
+
+        <span>Señas, texto y voz</span>
+
+        <a href="#gestos">
+          Descubre el proyecto
+          <b aria-hidden="true">↓</b>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Cada gesto importa -->
+    <section id="gestos" class="gesture paper seam">
+
+      <div class="gesture-head">
+
+        <h2>
+          CADA GESTO<br />
+          <em>IMPORTA</em>
+        </h2>
+
+        <p>
+          Una conversación empieza cuando encontramos una forma
+          de entendernos. A veces, basta con una mano.
+        </p>
+
+      </div>
+
+      <img
+        width="682"
+        height="786"
+        decoding="async"
+        class="person p1"
+        src="/assets/art/woman-signing.webp"
+        alt=""
+        loading="lazy"
+      />
+
+      <img
+        width="1187"
+        height="675"
+        decoding="async"
+        class="person p2"
+        src="/assets/art/two-people-communicating.webp"
+        alt="Dos personas conversando con las manos"
+        loading="lazy"
+      />
+
+      <svg
+        class="thread"
+        viewBox="0 0 1000 260"
+        aria-hidden="true"
+      >
+        <path
+          d="M44 190Q170 22 274 91C363 157 224 250 212 165S386 75 467 149S598 247 684 131Q744 34 823 70M799 47l27 22-28 11"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        />
+      </svg>
+
+    </section>
+
+  </div>
+
+  <!-- Reconocimiento ilustrado -->
+  <section class="transform sky seam" id="proceso">
+
+    <div class="process-title">
+
+      <span class="caption">
+        El reconocimiento, ilustrado
+      </span>
+
+      <h2>
+        DE UN GESTO<br />
+        A UNA PALABRA
+      </h2>
+
+    </div>
+
+    <div class="lab-art">
+
+      <strong class="hola">AGUA</strong>
+
+      <div class="tracked">
+
+        <img
+          src="/assets/art/hand-recognition.webp"
+          width="380"
+          height="550"
+          alt=""
+        />
+
+        <svg
+          viewBox="0 0 100 150"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+
+          <g
+            fill="none"
+            stroke="#81ffe3"
+            stroke-width=".8"
+          >
+            @for (line of bones; track $index) {
+              <polyline [attr.points]="line" />
+            }
+          </g>
+
+          @for (p of joints; track $index) {
+            <circle
+              [attr.cx]="p[0]"
+              [attr.cy]="p[1]"
+              r="1.65"
+              fill="#adffed"
+              stroke="#15443b"
+              stroke-width=".5"
+            />
+          }
+
+        </svg>
+
+      </div>
+
+    </div>
+
+    <p class="process-note">
+      El modelo lee una secuencia de movimientos y propone una
+      de sus cinco clases. Esta ilustración muestra el recorrido.
+    </p>
+
+  </section>
+
+  <!-- Desplazamiento horizontal -->
+  <section
+    class="horizontal"
+    aria-label="Tres formas de comunicar"
+  >
+
+    <div class="panel-viewport">
+
+      <div class="track">
+
+        <article class="mode sign">
+
+          <h2>SEÑAS</h2>
+
+          <img
+            width="714"
+            height="760"
+            decoding="async"
+            loading="lazy"
+            src="/assets/art/hand-communication.webp"
+            alt=""
+          />
+
+          <p>
+            Expresa una seña del vocabulario experimental
+            con tus manos.
+          </p>
+
+        </article>
+
+        <article class="mode text">
+
+          <h2>TEXTO</h2>
+
+          <img
+            width="1089"
+            height="511"
+            decoding="async"
+            loading="lazy"
+            src="/assets/art/hand-blue-sleeve.webp"
+            alt=""
+          />
+
+          <p>
+            Revisa las palabras, escribe y decide qué
+            quieres decir.
+          </p>
+
+        </article>
+
+        <article class="mode voice">
+
+          <h2>VOZ</h2>
+
+          <img
+            width="324"
+            height="757"
+            decoding="async"
+            loading="lazy"
+            src="/assets/art/microphone-illustration.webp"
+            alt=""
+          />
+
+          <p>
+            Transforma tus mensajes escritos en voz para
+            facilitar la comunicación con otras personas.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Tecnología -->
+  <section class="tech paper seam" id="tecnologia">
+
+    <div>
+
+      <span class="caption">
+        Dentro de Expresa
+      </span>
+
+      <h2>
+        TECNOLOGÍA<br />
+        CON <em>PROPÓSITO</em>
+      </h2>
+
+      <p>
+        MediaPipe localiza 21 puntos en cada mano.
+        DTW compara el gesto completo con plantillas LSA64.
+        El sistema propone palabras de un vocabulario experimental
+        que puedes revisar antes de comunicar tu mensaje.
+      </p>
+
+      <a class="ink-link" routerLink="/app/recognition">
+        Probar el reconocimiento
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+
+    </div>
+
+    <figure class="window">
+
+      <figcaption>
+        <i></i>
+        Expresa / Reconocimiento
+      </figcaption>
+
+      <div class="view">
+
+        <span class="corner"></span>
+
+        <img
+          width="494"
+          height="775"
+          decoding="async"
+          loading="lazy"
+          src="/assets/art/hand-recognition.webp"
+          alt=""
+        />
+
+        <span class="scan"></span>
+
+      </div>
+
+      <div class="result">
+        <small>Mensaje de ejemplo</small>
+        Agua
+      </div>
+
+    </figure>
+
+  </section>
+
+  <!-- Privacidad -->
+  <section class="privacy seam" id="privacidad">
+
+    <div class="privacy-art">
+
+      <img
+        width="1025"
+        height="415"
+        decoding="async"
+        loading="lazy"
+        src="/assets/art/hand-left-reaching.webp"
+        alt=""
+      />
+
+    </div>
+
+    <div>
+
+      <span class="caption">
+        Privacidad e inclusión
+      </span>
+
+      <h2>
+        EN TUS<br />
+        <em>MANOS.</em>
+      </h2>
+
+      <p>
+        Solo necesitas encuadrar tus manos. Tú enciendes
+        la cámara, puedes ocultar el video y detenerla
+        cuando quieras. Las imágenes se procesan en
+        tu dispositivo.
+      </p>
+
+      <p>
+        Con tu permiso, Gemini recibe únicamente el texto
+        que decides enviar para mejorar la expresión
+        de tu mensaje.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Cierre -->
+  <section class="closing sky seam" id="comunidad">
+
+    <h2>
+      UN MUNDO SIN<br />
+      <em>BARRERAS</em>
+    </h2>
+
+    <img
+      width="1450"
+      height="615"
+      decoding="async"
+      loading="lazy"
+      class="panorama"
+      src="/assets/art/community-panoramic.webp"
+      alt="Panorámica ilustrada de una comunidad reunida"
+    />
+
+    <a class="cta" routerLink="/app">
+      Comenzar a comunicar
+      <span class="arrow" aria-hidden="true"></span>
+    </a>
+
+    <footer>
+
+      <img
+        src="/assets/brand/wordmark.webp"
+        width="98"
+        height="24"
+        alt="Expresa"
+      />
+
+      <span>
+        Hackathon TUP 2026 · Bienestar
+      </span>
+
+    </footer>
+
+  </section>
+
+</main>

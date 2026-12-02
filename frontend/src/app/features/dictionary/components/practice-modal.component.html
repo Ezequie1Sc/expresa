@@ -1,0 +1,252 @@
+<dialog
+  #dialog
+  class="practice-dialog"
+  aria-labelledby="practice-title"
+  (cancel)="onCancel($event)"
+>
+  <header class="modal-header">
+    <div>
+      <span class="eyebrow">MODO PRÁCTICA · LSA</span>
+
+      <h2 id="practice-title">
+        Practicar: {{ label() }}
+      </h2>
+
+      <p>
+        Observa, reproduce el movimiento y aprende.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Cerrar práctica"
+      (click)="close()"
+    >
+      <svg [lucideIcon]="icons.close" [size]="21" />
+    </button>
+  </header>
+
+  <div class="modal-body">
+
+    <div class="practice-grid">
+
+      <section class="practice-panel">
+
+        <div class="panel-heading">
+          <span class="step-number">1</span>
+          <h3>Observa la seña</h3>
+        </div>
+
+        <div class="media-container">
+          <video
+            #referenceVideo
+            [src]="videoUrl()"
+            [loop]="repeat()"
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            [attr.aria-label]="'Video de referencia: ' + label()"
+          ></video>
+        </div>
+
+        <div class="controls">
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="toggleSpeed()"
+            [attr.aria-pressed]="slow()"
+          >
+            Velocidad {{ slow() ? '0.5×' : '1×' }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="toggleRepeat()"
+            [attr.aria-pressed]="repeat()"
+          >
+            <svg [lucideIcon]="icons.retry" [size]="15" />
+
+            {{ repeat() ? 'Repetición activa' : 'Repetir video' }}
+          </button>
+        </div>
+
+        <p class="helper-text">
+          Observa cuidadosamente la posición de las manos
+          y la dirección del movimiento.
+        </p>
+
+      </section>
+
+      <section class="practice-panel">
+
+        <div class="panel-heading">
+          <span class="step-number">2</span>
+          <h3>Ahora inténtalo tú</h3>
+        </div>
+
+        <div class="media-container camera-container">
+
+          <canvas
+            #cameraCanvas
+            width="640"
+            height="480"
+            aria-label="Vista de cámara para practicar"
+          ></canvas>
+
+          @if (!engine.cameraActive()) {
+            <div class="camera-placeholder">
+              <svg
+                [lucideIcon]="icons.camera"
+                [size]="36"
+              />
+
+              <strong>
+                {{ starting()
+                  ? 'Preparando reconocimiento...'
+                  : 'Cámara desactivada' }}
+              </strong>
+
+              <span>
+                {{ engine.statusDetail() }}
+              </span>
+            </div>
+          }
+
+          @if (engine.cameraActive()) {
+            <div class="live-indicator">
+              <span></span>
+              En vivo
+            </div>
+          }
+
+        </div>
+
+        <div class="controls">
+
+          @if (!engine.cameraActive()) {
+            <button
+              type="button"
+              class="primary-button"
+              [disabled]="starting()"
+              (click)="startCamera()"
+            >
+              <svg [lucideIcon]="icons.camera" [size]="16" />
+
+              {{ starting() ? 'Cargando...' : 'Iniciar cámara' }}
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="stopCamera()"
+            >
+              <svg [lucideIcon]="icons.cameraOff" [size]="16" />
+
+              Detener cámara
+            </button>
+          }
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="engine.togglePrivacyMode()"
+            [attr.aria-pressed]="engine.privacyMode()"
+          >
+            <svg [lucideIcon]="icons.shield" [size]="16" />
+
+            {{ engine.privacyMode()
+              ? 'Mostrar cámara'
+              : 'Privacidad' }}
+          </button>
+
+        </div>
+
+        <p class="helper-text" aria-live="polite">
+          {{ engine.statusDetail() }}
+        </p>
+
+      </section>
+
+    </div>
+
+    <div class="practice-stats">
+
+      <div>
+        <span>Objetivo</span>
+        <strong>{{ label() }}</strong>
+      </div>
+
+      <div>
+        <span>Intentos evaluados</span>
+        <strong>{{ attempts() }}</strong>
+      </div>
+
+      <div>
+        <span>Coincidencias</span>
+        <strong>{{ successes() }}</strong>
+      </div>
+
+    </div>
+
+    <div class="instructions">
+      Comienza con las manos fuera del encuadre,
+      realiza la seña completa y retíralas durante
+      al menos un segundo antes de volver a intentarlo.
+    </div>
+
+  </div>
+
+  <footer class="modal-footer">
+    <p>
+      Evaluación experimental y procesamiento local.
+      No sustituye la enseñanza profesional de LSA.
+    </p>
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="close()"
+    >
+      Finalizar práctica
+    </button>
+  </footer>
+
+  @if (toast(); as notification) {
+    <div
+      class="practice-toast"
+      [class.success]="notification.type === 'success'"
+      [class.retry]="notification.type === 'retry'"
+      role="status"
+      aria-live="polite"
+    >
+
+      <svg
+        [lucideIcon]="notification.type === 'success'
+          ? icons.check
+          : icons.retry"
+        [size]="24"
+      />
+
+      <div class="toast-content">
+        <strong>{{ notification.title }}</strong>
+        <p>{{ notification.message }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Cerrar notificación"
+        (click)="dismissToast()"
+      >
+        <svg [lucideIcon]="icons.close" [size]="16" />
+      </button>
+
+      <div class="toast-progress"></div>
+
+    </div>
+  }
+
+</dialog>

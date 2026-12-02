@@ -1,0 +1,171 @@
+{
+  "entorno": "Chromium 158 headless, Linux, 1366 × 768",
+  "versiones": {
+    "8010": "entrega anterior",
+    "8011": "v1.1"
+  },
+  "perf": [
+    {
+      "port": 8010,
+      "frames": 177,
+      "median": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "over25": 5,
+      "long": 0,
+      "y": 6784,
+      "LayoutCount": 22,
+      "RecalcStyleCount": 191,
+      "LayoutDuration": 0.002658,
+      "ScriptDuration": 0.10043,
+      "TaskDuration": 0.364536,
+      "JSHeapUsedSize": 6295788
+    },
+    {
+      "port": 8011,
+      "frames": 181,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "over25": 4,
+      "long": 0,
+      "y": 6810,
+      "LayoutCount": 17,
+      "RecalcStyleCount": 248,
+      "LayoutDuration": 0.002378,
+      "ScriptDuration": 0.07502,
+      "TaskDuration": 0.367446,
+      "JSHeapUsedSize": 6521520
+    },
+    {
+      "port": 8011,
+      "frames": 177,
+      "median": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "over25": 3,
+      "long": 0,
+      "y": 6807,
+      "LayoutCount": 19,
+      "RecalcStyleCount": 247,
+      "LayoutDuration": 0.002002,
+      "ScriptDuration": 0.06107,
+      "TaskDuration": 0.264495,
+      "JSHeapUsedSize": 6482388
+    },
+    {
+      "port": 8010,
+      "frames": 179,
+      "median": 16.699999999999818,
+      "p95": 16.700000000000728,
+      "over25": 1,
+      "long": 0,
+      "y": 6781,
+      "LayoutCount": 20,
+      "RecalcStyleCount": 202,
+      "LayoutDuration": 0.001965,
+      "ScriptDuration": 0.059132,
+      "TaskDuration": 0.240746,
+      "JSHeapUsedSize": 6513812
+    },
+    {
+      "port": 8010,
+      "frames": 177,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999272,
+      "over25": 1,
+      "long": 0,
+      "y": 6781,
+      "LayoutCount": 18,
+      "RecalcStyleCount": 199,
+      "LayoutDuration": 0.001751,
+      "ScriptDuration": 0.066634,
+      "TaskDuration": 0.261383,
+      "JSHeapUsedSize": 6562500
+    },
+    {
+      "port": 8011,
+      "frames": 178,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "over25": 2,
+      "long": 0,
+      "y": 6805,
+      "LayoutCount": 13,
+      "RecalcStyleCount": 239,
+      "LayoutDuration": 0.001408,
+      "ScriptDuration": 0.053648,
+      "TaskDuration": 0.237374,
+      "JSHeapUsedSize": 6648392
+    }
+  ],
+  "track": [
+    {
+      "port": 8010,
+      "samples": 96,
+      "median": 78.5887451171875,
+      "p95": 137.1181640625,
+      "max": 163.41552734375
+    },
+    {
+      "port": 8011,
+      "samples": 96,
+      "median": 0.09368896484375,
+      "p95": 0.0943603515625,
+      "max": 0.094482421875
+    }
+  ],
+  "trace": [
+    {
+      "port": 8010,
+      "Paint": {
+        "events": 42,
+        "durationMs": 4.674
+      },
+      "RasterTask": {
+        "events": 5011,
+        "durationMs": 2519.146
+      },
+      "UpdateLayerTree": {
+        "events": 0,
+        "durationMs": 0
+      },
+      "Layerize": {
+        "events": 161,
+        "durationMs": 36.843
+      },
+      "CompositeLayers": {
+        "events": 0,
+        "durationMs": 0
+      },
+      "DroppedFrame": {
+        "events": 0,
+        "durationMs": 0
+      }
+    },
+    {
+      "port": 8011,
+      "Paint": {
+        "events": 39,
+        "durationMs": 3.771
+      },
+      "RasterTask": {
+        "events": 4571,
+        "durationMs": 2197.075
+      },
+      "UpdateLayerTree": {
+        "events": 0,
+        "durationMs": 0
+      },
+      "Layerize": {
+        "events": 160,
+        "durationMs": 33.972
+      },
+      "CompositeLayers": {
+        "events": 0,
+        "durationMs": 0
+      },
+      "DroppedFrame": {
+        "events": 0,
+        "durationMs": 0
+      }
+    }
+  ]
+}
